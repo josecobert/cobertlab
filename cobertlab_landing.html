@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CobertLAB - Encuentro en la Sierra Norte</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #f5f5f7;
+            background: #000000;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.95)), 
+                        url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=80') center/cover;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 5em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8em;
+            margin-bottom: 40px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .hero .date-location {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: inline-block;
+            padding: 20px 40px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: 400;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .section {
+            padding: 120px 40px;
+            position: relative;
+        }
+
+        .section-icon {
+            font-size: 5em;
+            margin-bottom: 30px;
+            display: block;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3.5em;
+            color: #f5f5f7;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: -1px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.5em;
+            color: #86868b;
+            margin-bottom: 60px;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .intro-text {
+            font-size: 1.3em;
+            max-width: 900px;
+            margin: 0 auto 30px;
+            color: #a1a1a6;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 80px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 50px 40px;
+            border-radius: 18px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(125, 155, 95, 0.5);
+        }
+
+        .card-icon {
+            font-size: 4em;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .card h3 {
+            color: #f5f5f7;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #a1a1a6;
+            line-height: 1.7;
+            font-size: 1.1em;
+        }
+
+        .intention-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 80px 60px;
+            border-radius: 24px;
+            margin: 80px 0;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .intention-icon {
+            font-size: 5em;
+            margin-bottom: 30px;
+        }
+
+        .intention-box p {
+            font-size: 1.4em;
+            line-height: 1.8;
+            color: #a1a1a6;
+            margin-bottom: 25px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .highlight-box {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            padding: 60px;
+            border-radius: 24px;
+            text-align: center;
+            margin: 100px 0;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(125, 155, 95, 0.3);
+        }
+
+        .highlight-icon {
+            font-size: 4em;
+            margin-bottom: 25px;
+        }
+
+        .highlight-box h3 {
+            color: #f5f5f7;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .highlight-box p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #a1a1a6;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 80px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 50px 40px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            text-align: center;
+        }
+
+        .info-card:hover {
+            border-color: rgba(125, 155, 95, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .info-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .info-card h4 {
+            color: #f5f5f7;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .info-card p {
+            color: #a1a1a6;
+            line-height: 1.7;
+            font-size: 1.1em;
+        }
+
+        .cta-section {
+            background: #000000;
+            color: white;
+            padding: 120px 40px;
+            text-align: center;
+            position: relative;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-icon {
+            font-size: 5em;
+            margin-bottom: 30px;
+        }
+
+        .cta-section h2 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        .cta-section .price {
+            font-size: 5em;
+            font-weight: 600;
+            margin: 40px 0;
+            color: #7d9b5f;
+            letter-spacing: -2px;
+        }
+
+        .cta-section .price-detail {
+            font-size: 1.5em;
+            opacity: 0.7;
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+
+        .cta-section p {
+            color: #a1a1a6;
+            line-height: 1.8;
+        }
+
+        .contact-info {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 80px 60px;
+            border-radius: 24px;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-icon {
+            font-size: 4em;
+            margin-bottom: 25px;
+        }
+
+        .contact-info h4 {
+            color: #f5f5f7;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            font-weight: 600;
+        }
+
+        .contact-info p {
+            font-size: 1.4em;
+            margin: 15px 0;
+            color: #a1a1a6;
+        }
+
+        .about-jose {
+            background: transparent;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 50px 40px;
+            border-radius: 18px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(125, 155, 95, 0.3);
+        }
+
+        .about-icon {
+            font-size: 4em;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .about-jose h3 {
+            color: #f5f5f7;
+            font-size: 3.5em;
+            margin-bottom: 60px;
+            font-weight: 600;
+            grid-column: 1 / -1;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+
+        .about-card p {
+            font-size: 1.15em;
+            line-height: 1.8;
+            color: #a1a1a6;
+            margin: 0;
+        }
+
+        .magic-note {
+            background: rgba(125, 155, 95, 0.1);
+            padding: 60px;
+            border-radius: 24px;
+            text-align: center;
+            margin: 100px 0;
+            font-size: 1.6em;
+            font-style: italic;
+            color: #7d9b5f;
+            border: 1px solid rgba(125, 155, 95, 0.3);
+            line-height: 1.8;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .magic-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .welcome-section {
+            background: rgba(255, 255, 255, 0.03);
+            color: #f5f5f7;
+            padding: 100px 40px;
+            text-align: center;
+            margin: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .welcome-icon {
+            font-size: 5em;
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h2 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        .welcome-section p {
+            font-size: 1.6em;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3em;
+            }
+            
+            .section-title {
+                font-size: 2.5em;
+            }
+
+            .section {
+                padding: 80px 20px;
+            }
+
+            .intention-box,
+            .contact-info {
+                padding: 40px 30px;
+            }
+
+            .section-icon {
+                font-size: 4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>cobertLAB</h1>
+            <p class="subtitle">Un día de encuentro, naturaleza y creación</p>
+            <div class="date-location">
+                Martes, 27 de enero, 9:30<br>
+                Sierra Norte Madrid, El Berrueco
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <div class="about-jose">
+                <h3>¡Holaa!</h3>
+                <div class="about-card">
+                    <div class="about-icon">👋</div>
+                    <p>
+                        Soy Jose y te voy a contar en estas líneas por qué estoy liando la que estoy liando.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🎬</div>
+                    <p>
+                        Llevo años moviéndome entre <strong>rodajes, teatro, entrenamientos, proyectos, viajes, naturaleza</strong> y 
+                        mucho de tratar de entender qué es un <strong>Sí honesto</strong> para mí y qué me funciona.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🌱</div>
+                    <p>
+                        Con el tiempo he entendido que una de las cosas que más sentido le da a todo lo que hago no es 
+                        hacer más cosas, sino <strong>compartirlas, aprender juntos y crecer en un entorno sano y que potencie.</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-icon">🏔️</div>
+            <h2 class="section-title">¿Qué es CobertLAB?</h2>
+            <p class="intro-text">
+                CobertLAB es algo que intuía hacer desde hace unos años y que por fin coge forma. 
+                No es un evento al uso, sino un día de encuentro para <strong>personas creativas, emprendedoras y en proceso</strong>.
+            </p>
+            <p class="intro-text">
+                Un espacio para <strong>salir del ruido</strong>, para bajar al cuerpo y volver a <strong>conectar con lo que estás creando</strong> 
+                en este momento, con nuevas ideas, con tu momento de vida actual y, lo más importante, <strong>conectar con 
+                otras personas</strong> que también están en ello y encontrar ese impulso para comenzar el año.
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="intention-box">
+                <div class="intention-icon">🎯</div>
+                <h2 style="font-size: 3em; margin-bottom: 40px; color: #f5f5f7; font-weight: 600; letter-spacing: -1px;">La Intención</h2>
+                <p>
+                    CobertLAB nace de no encontrar exactamente el lugar que quería habitar… y decidir crearlo. 
+                    <strong>Crear entorno.</strong>
+                </p>
+                <p>
+                    Y también de una intuición muy simple: que <strong>Madrid, la naturaleza, el arte y la creación</strong> no solo 
+                    son compatibles, sino que <strong>juntos funcionan mucho mejor</strong>.
+                </p>
+                <p>
+                    Desde hace años me apetecía reunir a <strong>personas afines, creativas</strong>, que les guste la naturaleza, 
+                    el deporte, el arte y <strong>sembrar una comunidad</strong>.
+                </p>
+                <p>
+                    Quizás es la semilla a futuros encuentros, retiros y experiencias en la naturaleza, quien sabe...
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="magic-note">
+                <div class="magic-icon">✨</div>
+                Pero lo mejor es que te dejes llevar por lo que se viva durante el día, que tiene mucha más magia. 
+                Además habrá alguna sorpresa.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-icon">🌲</div>
+            <h2 class="section-title">En qué va a consistir</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🌄</div>
+                    <h3>Naturaleza</h3>
+                    <p>Saldremos al campo, a respirar. Que por eso venimos a la sierra.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💡</div>
+                    <h3>Emprendimiento</h3>
+                    <p>Hablaremos de emprendimiento, de proyectos y de ideas. Habrá alguna ponencia y se compartirá desde lo que cada uno está construyendo.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎨</div>
+                    <h3>Creatividad</h3>
+                    <p>Habrá tiempo para la creatividad, el arte y el cuerpo.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏡</div>
+                    <h3>Campo Base</h3>
+                    <p>El campo base será el hotel que gestiono junto a mi familia, La Casona de la Dehesa. Os compartiré el proyecto que estoy construyendo aquí.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="highlight-box">
+                <div class="highlight-icon">❄️</div>
+                <h3>Importante</h3>
+                <p>
+                    <strong>El encuentro es en la Sierra Norte, así que no olvides la ropa de abrigo.</strong>
+                </p>
+                <p style="margin-top: 15px;">
+                    El Berrueco se encuentra a 1100m de altitud.
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-icon">🗺️</div>
+            <h2 class="section-title">Cómo Llegar</h2>
+            <p class="intro-text" style="margin-bottom: 60px;">
+                Punto Base: Hotel La Casona de la Dehesa<br>
+                60 km desde Madrid
+            </p>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">🚌</div>
+                    <h4>Autobús 191</h4>
+                    <p>Plaza de Castilla → La Cabrera o El Berrueco</p>
+                    <p>(Ida y vuelta en el día)</p>
+                    <p style="margin-top: 15px; font-size: 0.95em; opacity: 0.7;">Consulta los horarios</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🚗</div>
+                    <h4>Coche propio</h4>
+                    <p>60 km desde Madrid</p>
+                    <p>Dirección: Hotel La Casona de la Dehesa, El Berrueco</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <div class="cta-icon">🍽️</div>
+        <h2>Aportación</h2>
+        <div class="price">10€</div>
+        <p class="price-detail">Comida incluida</p>
+        <p style="max-width: 700px; margin: 0 auto; line-height: 1.8; font-size: 1.2em;">
+            Yo me encargo de preparar todo para que <strong>estemos a gusto</strong> y podamos <strong>compartir la comida juntos</strong> 
+            en el hotel que tenemos en la Sierra. Por eso os pido una aportación de <strong>10€, únicamente para cubrir ese gasto</strong>.
+        </p>
+        <p style="margin-top: 30px; opacity: 0.7; font-size: 1.1em; max-width: 700px; margin-left: auto; margin-right: auto; margin-top: 40px;">
+            He intentado que la cantidad sea la <strong>mínima posible</strong>, ya que este encuentro nace desde la <strong>invitación</strong>, 
+            de que nos conozcamos más y que <strong>nos aportemos unos a otros</strong>.
+        </p>
+    </div>
+
+    <div class="welcome-section">
+        <div class="welcome-icon">🌟</div>
+        <h2>Bienvenid@ a CobertLAB</h2>
+        <p>El primer día de algo que está naciendo</p>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <div class="contact-info">
+                <div class="contact-icon">📞</div>
+                <h4>Contacto</h4>
+                <p><strong>José:</strong> 680 596 118</p>
+                <p><strong>Hotel La Casona:</strong> 620 195 388</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
